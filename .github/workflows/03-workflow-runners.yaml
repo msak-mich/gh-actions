@@ -7,3 +7,8 @@ jobs:
     steps:
       - name: Show OS
         run: echo " Runner OS  is $RUNNER_OS "
+  windows-echo:
+    runs-on: windows-latest
+    steps:
+        - name: Show OS
+          run: echo " Runner OS  is $RUNNER_OS "
