@@ -11,8 +11,8 @@ jobs:
   echo-goodbye:
     runs-on: ubuntu-latest
     steps:
-      - name: "Failed Test"
-        run: exit 1
+      - name: "Successful Test"
+        run: exit 0
       - name : "Say Goodbye "
         run: echo "goodbye"
 
