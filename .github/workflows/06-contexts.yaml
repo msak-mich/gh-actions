@@ -1,4 +1,6 @@
-name: 06-contexts - Debug - ${{inputs.debug}}
+name: 06-contexts
+run-name : 06-contexts - Debug - ${{inputs.debug}}
+
 on:
   workflow_dispatch:
     inputs:
