@@ -1,5 +1,11 @@
-name: 06-contexts
-on: workflow_dispatch
+name: 06-contexts - Debug - ${{inputs.debug}}
+on:
+  workflow_dispatch:
+    inputs:
+      debug:
+        type: boolean
+        default: false
+
 
 jobs:
   echo_data:
