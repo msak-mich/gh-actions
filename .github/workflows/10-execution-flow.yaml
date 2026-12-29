@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: lint and build
+        working-directory: 04-using-actions
         run: |
           npm run lint 
           npm run format:check
@@ -22,6 +23,7 @@ jobs:
     steps:
       - name: Run unit test
         run: npm run test
+        working-directory: 04-using-actions
 
 
 
