@@ -13,7 +13,7 @@ jobs:
       - name: Print pull request json
         run : |
           cat << EOF 
-          ${{ toJSON(github.event.pull_request.labels) }} 
+          ${{ toJSON(github.event.pull_request) }} 
           EOF
 
 
