@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{!inputs.dry_run}}
     environment: ${{inputs.target}}
-
+    needs: build
     steps:
       - name: Deploy
         run: echo "Deploying to ${{inputs.target}}"
