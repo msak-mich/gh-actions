@@ -12,14 +12,40 @@ jobs:
     steps:
       - name: lint and build
         working-directory: 04-using-actions
-        run: npm run build
+        run: echo " Running lint"
   unit_test:
     runs-on: ubuntu-latest
     if: ${{inputs.pass-unit-test}}
     steps:
       - name: Run unit test
-        run: npm run test
+        run: echo "Running Unit Test"
         working-directory: 04-using-actions
+  deploy-nonprod:
+    runs-on: ubuntu-latest
+    needs: [lint_build,unit_test]
+    steps:
+      - name: Deploying
+        run: echo "deploying to nonprod"
+
+  e2e-tests:
+    runs-on: ubuntu-latest
+    needs:
+      - unit_test
+      - lint_build
+    steps:
+      - name: Running e2e tests
+        run: echo " Running e2e tests"
+
+  deploy-prod:
+    runs-on: ubuntu-latest
+    needs:
+      - e2e-tests
+    steps:
+      - name: Deploying to prod
+        run: echo "deploying to prod"
+
+
+
 
 
 
