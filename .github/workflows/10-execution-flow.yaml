@@ -1,0 +1,29 @@
+name : 10 - Controlling Execution Flow
+on:
+  workflow_dispatch:
+    inputs:
+      pass-unit-test:
+        type: boolean
+        description: Whether to run the unit tests or not
+
+jobs:
+  lint_build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: lint and build
+        run: |
+          npm run lint 
+          npm run format:check
+          npm run tsc:check 
+          npm run build
+  unit_test:
+    runs-on: ubuntu-latest
+    if: ${{inputs.pass-unit-test}}
+    steps:
+      - name: Run unit test
+        run: npm run test
+
+
+
+
+
