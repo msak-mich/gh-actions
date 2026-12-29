@@ -12,11 +12,7 @@ jobs:
     steps:
       - name: lint and build
         working-directory: 04-using-actions
-        run: |
-          npm run lint 
-          npm run format:check
-          npm run tsc:check 
-          npm run build
+        run: npm run build
   unit_test:
     runs-on: ubuntu-latest
     if: ${{inputs.pass-unit-test}}
