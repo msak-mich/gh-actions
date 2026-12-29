@@ -20,3 +20,4 @@ jobs:
     steps:
       - name: deploy
         if: ${{needs.build.outputs.build-status == 'success'}}
+        run: echo "Successful build status"
