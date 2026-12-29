@@ -11,7 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: lint and build
-        working-directory: 04-using-actions
         run: echo " Running lint"
   unit_test:
     runs-on: ubuntu-latest
@@ -19,7 +18,6 @@ jobs:
     steps:
       - name: Run unit test
         run: echo "Running Unit Test"
-        working-directory: 04-using-actions
   deploy-nonprod:
     runs-on: ubuntu-latest
     needs: [lint_build,unit_test]
