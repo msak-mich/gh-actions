@@ -44,9 +44,9 @@ jobs:
 
   build-job:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: 04-using-actions
+#    defaults:
+#      run:
+#        working-directory: 04-using-actions
     needs: install-deps
 
     steps:
