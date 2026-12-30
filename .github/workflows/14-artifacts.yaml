@@ -52,6 +52,7 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
+    needs: build
     steps:
       - name: Downloads Artifact
         uses: actions/download-artifact@v3
