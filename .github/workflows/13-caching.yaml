@@ -7,26 +7,34 @@ on:
         default: true
 
 jobs:
-  build-job:
+  install-deps:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: 04-using-actions
-    steps:
-      -  name: Checkout code
-         uses: actions/checkout@v4
 
-      - name : Setup Node
+    outputs:
+      cache-key : ${{steps.calculate-cache.outputs.cache-key}}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
         uses: actions/setup-node@v3
         with:
           node-version: '26.x'
 
+      - name: Calculate Cache Key
+        id: calculate-cache
+        run: |
+          echo "cache-key=deps-node-modules-${{hashFiles('04-using-actions/package-lock.json')}}" >> '$GITHUB_OUPUT'
+
       - name: Download Cache
         uses: actions/cache@v3
-        if : ${{inputs.use-cache}}
-        id : cache
+        if: ${{inputs.use-cache}}
+        id: cache
         with:
-          key: deps-node-modules-${{hashFiles('04-using-actions/package-lock.json')}}
+          key: ${{steps.calculate-cache.outputs.cache-key}}
           path: 04-using-actions/node_modules
 
 
@@ -34,13 +42,24 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
 
-      - name: Testing
-        run: npm run test
+  build-job:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 04-using-actions
+    needs: install-deps
 
-      - name: Build
-        run: npm run build
-
-      - name: Deploying to nonprod
-        run: echo 'deploying to non prod'
-
+    steps:
+      - name: Output test
+        if: ${{needs.install-deps.outputs.cache-key != ''}}
+        run: echo " We have the key"
+#      - name: Testing
+#        run: npm run test
+#
+#      - name: Build
+#        run: npm run build
+#
+#      - name: Deploying to nonprod
+#        run: echo 'deploying to non prod'
+#
 
