@@ -1,0 +1,64 @@
+name: 14 - Artifacts
+
+on:
+  workflow_dispatch:
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      cache-key: ${{steps.calculate-cache.outputs.cache-key}}
+    defaults:
+      run:
+        working-directory: 04-using-actions.yaml
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '26.x'
+
+      - name: Calculate Cache Key
+        id: calculate-cache
+        run: |
+          echo "cache-key=deps-node-modules-${{hashFiles('04-using-actions/package-lock.json')}}" >> "$GITHUB_OUTPUT"
+
+      - name: Download Cache
+        uses: actions/cache@v3
+        if: ${{inputs.use-cache}}
+        id: cache
+        with:
+          key: ${{steps.calculate-cache.outputs.cache-key}}
+          path: 04-using-actions/
+      - name : Install Deps
+        if: ${{steps.cache.outputs.cache-hit != 'true'}}
+        run: npm ci
+
+      - name: Unit Tests
+        run: npm run test
+
+      - name : Upload our code
+        run: npm run build
+
+      - name : Upload build files
+        uses: actions/upload-artifact@v3
+        with:
+          name: app
+          path: 04-using-actions/build
+
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Downloads Artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: app
+          path: build
+      - name: Show folder structure
+        run:
+          ls -R
+
