@@ -1,4 +1,4 @@
-name : 12 - Caching
+name : 13 - Caching
 on:
   workflow_dispatch:
     inputs:
@@ -31,7 +31,7 @@ jobs:
 
 
       - name: Install dependencies
-        if: steps.cache.outputs.cache-hit != true
+        if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
 
       - name: Testing
