@@ -27,7 +27,7 @@ jobs:
       - name: Calculate Cache Key
         id: calculate-cache
         run: |
-          echo "cache-key=deps-node-modules-${{hashFiles('04-using-actions/package-lock.json')}}" >> '$GITHUB_OUTPUT'
+          echo "cache-key=deps-node-modules-${{hashFiles('04-using-actions/package-lock.json')}}" >> "$GITHUB_OUTPUT"
 
       - name: Download Cache
         uses: actions/cache@v3
