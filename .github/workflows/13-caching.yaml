@@ -51,8 +51,7 @@ jobs:
 
     steps:
       - name: Output test
-        if: ${{needs.install-deps.outputs.cache-key != ''}}
-        run: echo " We have the key"
+        run: echo "Cache Key = ${{needs.install-deps.outputs.cache-key}}"
 #      - name: Testing
 #        run: npm run test
 #
