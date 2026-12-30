@@ -21,7 +21,17 @@ jobs:
         with:
           node-version: '26.x'
 
+      - name: Download Cache
+        uses: actions/cache@v3
+        if : ${{inputs.use-cache}}
+        id : cache
+        with:
+          key: deps-node-modules-${{hashFiles('04-using-actions/package-lock.json')}}
+          path: 04-using-actions/node_modules
+
+
       - name: Install dependencies
+        if: steps.cache.outputs.cache-hit != true
         run: npm ci
 
       - name: Testing
